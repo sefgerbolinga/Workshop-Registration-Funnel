@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accounting for Non-Accountants — Join the Waitlist | The Spark Bacolod</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --spark-red:    #E8221A;
+      --spark-orange: #F47B20;
+      --spark-blue:   #1E5EAA;
+      --spark-green:  #2A9D3C;
+      --spark-dark:   #141414;
+      --spark-mid:    #4A4A4A;
+      --spark-light:  #F5F6FA;
+      --spark-white:  #FFFFFF;
+      --accent:       #F47B20;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--spark-light);
+      color: var(--spark-dark);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 400;
+      overflow-x: hidden;
+    }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      background: var(--spark-blue);
+      color: #fff;
+      text-align: center;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 9px 20px;
+      font-weight: 700;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--spark-dark);
+      position: relative;
+      padding: 0 0 0;
+      overflow: hidden;
+    }
+
+    /* Diagonal color band */
+    .hero-band {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 6px;
+      background: linear-gradient(90deg,
+        var(--spark-blue)   0%,
+        var(--spark-blue)   25%,
+        var(--spark-red)    25%,
+        var(--spark-red)    50%,
+        var(--spark-orange) 50%,
+        var(--spark-orange) 75%,
+        var(--spark-green)  75%,
+        var(--spark-green)  100%
+      );
+    }
+
+    /* Big puzzle BG watermark */
+    .hero-bg-puzzle {
+      position: absolute;
+      right: -80px;
+      top: -40px;
+      width: 500px;
+      height: 500px;
+      opacity: 0.04;
+      pointer-events: none;
+      font-size: 480px;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 60px 24px 0;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 48px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        padding-bottom: 0;
+      }
+    }
+
+    /* Logo area */
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .brand-puzzle {
+      display: grid;
+      grid-template-columns: 14px 14px;
+      grid-template-rows: 14px 14px;
+      gap: 2px;
+    }
+
+    .bp { border-radius: 2px; }
+    .bp-b { background: var(--spark-blue); }
+    .bp-r { background: var(--spark-red); }
+    .bp-o { background: var(--spark-orange); }
+    .bp-g { background: var(--spark-green); }
+
+    .brand-name {
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .brand-name span {
+      color: var(--spark-orange);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(244,123,32,0.15);
+      border: 1px solid rgba(244,123,32,0.45);
+      color: var(--spark-orange);
+      font-size: 0.73rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 7px 16px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+      animation: fadeUp 0.5s 0.05s ease both;
+    }
+
+    .badge-dot {
+      width: 7px; height: 7px;
+      background: var(--spark-orange);
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.7); }
+    }
+
+    .hero-left { padding-bottom: 60px; }
+
+    .hero-left h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 5.5vw, 4.6rem);
+      font-weight: 300;
+      color: #fff;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      margin-bottom: 20px;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+
+    .hero-left h1 .highlight {
+      position: relative;
+      display: inline-block;
+      color: var(--spark-orange);
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: #B8BCC8;
+      line-height: 1.78;
+      max-width: 520px;
+      margin-bottom: 32px;
+      font-weight: 400;
+      animation: fadeUp 0.6s 0.15s ease both;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    .hero-pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #CDD0DA;
+      border-radius: 100px;
+      padding: 7px 16px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .hero-pill-dot {
+      width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+    }
+
+    /* ── FORM CARD ── */
+    .form-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 36px 30px 30px;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+      animation: fadeUp 0.7s 0.25s ease both;
+      position: relative;
+      top: -10px;
+    }
+
+    .form-card-bar {
+      height: 4px;
+      background: linear-gradient(90deg, var(--spark-blue), var(--spark-red), var(--spark-orange), var(--spark-green));
+      border-radius: 4px 4px 0 0;
+      margin: -36px -30px 28px;
+      border-radius: 12px 12px 0 0;
+    }
+
+    .form-card h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      color: var(--spark-dark);
+      margin-bottom: 4px;
+    }
+
+    .form-card > p {
+      font-size: 0.87rem;
+      color: #777;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--spark-mid);
+      margin-bottom: 5px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      border: 1.5px solid #DDE0EA;
+      border-radius: 8px;
+      padding: 11px 14px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.94rem;
+      color: var(--spark-dark);
+      background: #FAFBFF;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+      appearance: none;
+      font-weight: 600;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--spark-blue);
+      box-shadow: 0 0 0 3px rgba(30,94,170,0.1);
+      background: #fff;
+    }
+
+    .field select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234A4A4A' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+      cursor: pointer;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(135deg, var(--spark-red) 0%, var(--spark-orange) 100%);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 14px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(232,34,26,0.3);
+    }
+
+    .btn-submit:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(232,34,26,0.35);
+    }
+
+    .form-note {
+      font-size: 0.74rem;
+      color: #AAA;
+      text-align: center;
+      margin-top: 12px;
+      line-height: 1.5;
+    }
+
+    /* ── SUCCESS STATE ── */
+    .success-state {
+      display: none;
+      text-align: center;
+      padding: 16px 0;
+    }
+
+    .success-icon {
+      width: 64px; height: 64px;
+      background: linear-gradient(135deg, var(--spark-green), #48C463);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 1.8rem;
+      box-shadow: 0 8px 24px rgba(42,157,60,0.35);
+    }
+
+    .success-state h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      font-weight: 400;
+      color: var(--spark-dark);
+      margin-bottom: 10px;
+    }
+
+    .success-state p {
+      font-size: 0.9rem;
+      color: #666;
+      line-height: 1.7;
+    }
+
+    /* ── SECTION WRAPPER ── */
+    .section-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 80px 24px;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--spark-blue);
+      margin-bottom: 14px;
+    }
+
+    .section-tag::before {
+      content: '';
+      display: block;
+      width: 20px; height: 3px;
+      background: var(--spark-orange);
+      border-radius: 2px;
+    }
+
+    .section-h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 300;
+      color: var(--spark-dark);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
+    }
+
+    .section-lead {
+      font-size: 1.05rem;
+      color: #666;
+      line-height: 1.75;
+      max-width: 580px;
+      margin-bottom: 52px;
+      font-weight: 400;
+    }
+
+    /* ── WHAT YOU'LL LEARN ── */
+    .learn-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .learn-card {
+      background: var(--spark-white);
+      border-radius: 10px;
+      padding: 28px 24px;
+      border: 1.5px solid #E8EAF2;
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .learn-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+    }
+
+    .learn-card-accent {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+    }
+
+    .learn-card:nth-child(1) .learn-card-accent { background: var(--spark-blue); }
+    .learn-card:nth-child(2) .learn-card-accent { background: var(--spark-red); }
+    .learn-card:nth-child(3) .learn-card-accent { background: var(--spark-orange); }
+    .learn-card:nth-child(4) .learn-card-accent { background: var(--spark-green); }
+    .learn-card:nth-child(5) .learn-card-accent { background: var(--spark-blue); }
+    .learn-card:nth-child(6) .learn-card-accent { background: var(--spark-red); }
+
+    .learn-card-icon {
+      font-size: 1.8rem;
+      margin-bottom: 14px;
+    }
+
+    .learn-card h3 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--spark-dark);
+      margin-bottom: 8px;
+    }
+
+    .learn-card p {
+      font-size: 0.88rem;
+      color: #666;
+      line-height: 1.68;
+    }
+
+    /* ── WHO IS THIS FOR ── */
+    .who-section {
+      background: var(--spark-dark);
+      padding: 80px 24px;
+    }
+
+    .who-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .who-inner .section-tag { color: #AAB0C0; justify-content: center; }
+    .who-inner .section-tag::before { background: var(--spark-orange); }
+    .who-inner .section-h2 { color: #fff; margin-bottom: 40px; }
+
+    .who-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      text-align: left;
+    }
+
+    .who-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 20px 22px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      transition: background 0.2s;
+    }
+
+    .who-card:hover {
+      background: rgba(255,255,255,0.09);
+    }
+
+    .who-check {
+      width: 26px; height: 26px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-weight: 900;
+    }
+
+    .who-card:nth-child(1) .who-check { background: var(--spark-blue); color: #fff; }
+    .who-card:nth-child(2) .who-check { background: var(--spark-red); color: #fff; }
+    .who-card:nth-child(3) .who-check { background: var(--spark-orange); color: #fff; }
+    .who-card:nth-child(4) .who-check { background: var(--spark-green); color: #fff; }
+    .who-card:nth-child(5) .who-check { background: var(--spark-blue); color: #fff; }
+    .who-card:nth-child(6) .who-check { background: var(--spark-red); color: #fff; }
+
+    .who-card p {
+      font-size: 0.9rem;
+      color: #C8CDD8;
+      line-height: 1.6;
+      font-weight: 600;
+    }
+
+    /* ── DETAILS STRIP ── */
+    .details-strip {
+      background: var(--spark-white);
+      border-top: 4px solid var(--spark-blue);
+      border-bottom: 4px solid var(--spark-orange);
+      padding: 52px 24px;
+    }
+
+    .details-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      justify-content: center;
+    }
+
+    .detail-item {
+      text-align: center;
+      min-width: 140px;
+    }
+
+    .detail-icon {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+
+    .detail-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #AAA;
+      margin-bottom: 4px;
+    }
+
+    .detail-value {
+      font-size: 0.97rem;
+      font-weight: 700;
+      color: var(--spark-dark);
+      line-height: 1.4;
+    }
+
+    /* ── COACH PLACEHOLDER ── */
+    .coach-section {
+      background: #F0F3FA;
+      padding: 72px 24px;
+    }
+
+    .coach-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      display: flex;
+      gap: 36px;
+      align-items: center;
+      background: #fff;
+      border-radius: 14px;
+      padding: 36px 36px;
+      border: 1.5px solid #E2E6F0;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.06);
+    }
+
+    @media (max-width: 600px) {
+      .coach-inner { flex-direction: column; text-align: center; }
+    }
+
+    .coach-avatar {
+      width: 96px; height: 96px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--spark-blue) 0%, var(--spark-green) 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.2rem;
+      flex-shrink: 0;
+      box-shadow: 0 6px 20px rgba(30,94,170,0.25);
+    }
+
+    .coach-text .section-tag { margin-bottom: 8px; }
+
+    .coach-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--spark-dark);
+      margin-bottom: 6px;
+    }
+
+    .coach-name em {
+      font-style: italic;
+      color: #AAA;
+      font-size: 0.9rem;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 600;
+    }
+
+    .coach-bio {
+      font-size: 0.89rem;
+      color: #666;
+      line-height: 1.68;
+    }
+
+    /* ── FOOTER CTA ── */
+    .footer-cta {
+      background: linear-gradient(135deg, var(--spark-blue) 0%, #0D3A72 100%);
+      padding: 80px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .footer-cta::before {
+      content: 'IGNITE · INSPIRE · TRANSFORM';
+      position: absolute;
+      font-size: 7rem;
+      font-weight: 900;
+      color: rgba(255,255,255,0.03);
+      white-space: nowrap;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+      letter-spacing: 0.1em;
+    }
+
+    .footer-cta h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 300;
+      letter-spacing: -0.01em;
+      color: #fff;
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .footer-cta p {
+      color: rgba(255,255,255,0.7);
+      font-size: 1rem;
+      margin-bottom: 36px;
+      line-height: 1.7;
+      position: relative;
+    }
+
+    .btn-cta {
+      display: inline-block;
+      background: var(--spark-orange);
+      color: #fff;
+      padding: 16px 44px;
+      border-radius: 8px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 6px 24px rgba(244,123,32,0.4);
+      position: relative;
+    }
+
+    .btn-cta:hover {
+      background: var(--spark-red);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(232,34,26,0.4);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--spark-dark);
+      text-align: center;
+      padding: 24px;
+      font-size: 0.78rem;
+      color: #666;
+    }
+
+    footer strong { color: #999; }
+
+    /* ── COLOR BAR DIVIDER ── */
+    .color-bar {
+      height: 5px;
+      background: linear-gradient(90deg,
+        var(--spark-blue)   0%,
+        var(--spark-blue)   25%,
+        var(--spark-red)    25%,
+        var(--spark-red)    50%,
+        var(--spark-orange) 50%,
+        var(--spark-orange) 75%,
+        var(--spark-green)  75%,
+        var(--spark-green)  100%
+      );
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="topbar">The Spark Bacolod &nbsp;·&nbsp; Ignite · Inspire · Transform &nbsp;·&nbsp; Workshop Series 2026</div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-band"></div>
+    <div class="hero-bg-puzzle">💡</div>
+
+    <div class="hero-inner">
+      <!-- Left: Copy -->
+      <div class="hero-left">
+        <div class="brand-lockup">
+          <div class="brand-puzzle">
+            <div class="bp bp-b"></div>
+            <div class="bp bp-r"></div>
+            <div class="bp bp-o"></div>
+            <div class="bp bp-g"></div>
+          </div>
+          <span class="brand-name">The <span>Spark</span> Bacolod</span>
+        </div>
+
+        <div class="badge">
+          <span class="badge-dot"></span>
+          Now Accepting Waitlist Sign-Ups
+        </div>
+
+        <h1>
+          Accounting for<br />
+          <span class="highlight">Non-Accountants</span>
+        </h1>
+
+        <p class="hero-desc">
+          You built your business from the ground up — but do you actually understand your numbers?
+          This workshop gives you the financial clarity you need, in plain everyday language. No jargon. No confusion. Just confidence.
+        </p>
+
+        <div class="hero-pills">
+          <div class="hero-pill">
+            <span class="hero-pill-dot" style="background:var(--spark-blue)"></span>
+            Practical & Jargon-Free
+          </div>
+          <div class="hero-pill">
+            <span class="hero-pill-dot" style="background:var(--spark-orange)"></span>
+            F.A.C.T. Method™ Included
+          </div>
+          <div class="hero-pill">
+            <span class="hero-pill-dot" style="background:var(--spark-green)"></span>
+            Certificate of Completion
+          </div>
+          <div class="hero-pill">
+            <span class="hero-pill-dot" style="background:var(--spark-red)"></span>
+            Small Group · Limited Slots
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Form Card -->
+      <div class="form-card">
+        <div class="form-card-bar"></div>
+        <h2>Reserve Your Spot 🙋</h2>
+        <p>Join the waitlist and get first access when the schedule is confirmed. Limited seats only.</p>
+
+        <div id="form-content">
+          <div class="field">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="e.g. Maria Santos" />
+          </div>
+          <div class="field">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="you@email.com" />
+          </div>
+          <div class="field">
+            <label for="phone">Mobile Number <span style="color:#CCC;font-weight:400;font-size:0.85em;">(optional)</span></label>
+            <input type="tel" id="phone" placeholder="+63 9xx xxx xxxx" />
+          </div>
+          <div class="field">
+            <label for="role">I am a…</label>
+            <select id="role">
+              <option value="">Select your role</option>
+              <option>Business Owner / Entrepreneur</option>
+              <option>Freelancer / Solopreneur</option>
+              <option>Team Manager / Supervisor</option>
+              <option>Admin / Office Staff</option>
+              <option>Student</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <button class="btn-submit" onclick="handleSubmit()">Count Me In — I'm Ready! 🔥</button>
+          <p class="form-note">🔒 No spam. One notification when the date is set — plus early registration access.</p>
+        </div>
+
+        <div class="success-state" id="success-state">
+          <div class="success-icon">✓</div>
+          <h3>You're on the list!</h3>
+          <p>We'll email you as soon as the schedule is confirmed. You'll get early access to register before the public. Tell a friend who needs this too! 🎉</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="color-bar"></div>
+
+  <!-- What You'll Learn -->
+  <div style="background: var(--spark-light);">
+    <div class="section-wrap">
+      <p class="section-tag">What's Inside</p>
+      <h2 class="section-h2">Finally make sense of your finances —<br>without the overwhelm</h2>
+      <p class="section-lead">
+        Whether you run a food cart, a growing consultancy, or a team of people — understanding the basics of accounting
+        gives you a quiet superpower: the ability to make clear, confident business decisions every single day.
+      </p>
+      <div class="learn-grid">
+        <div class="learn-card">
+          <div class="learn-card-accent"></div>
+          <div class="learn-card-icon">📊</div>
+          <h3>Read Your Numbers</h3>
+          <p>Understand income statements, balance sheets, and cash flow reports — in plain language you'll actually remember.</p>
+        </div>
+        <div class="learn-card">
+          <div class="learn-card-accent"></div>
+          <div class="learn-card-icon">📅</div>
+          <h3>Track What Matters</h3>
+          <p>Know which figures to check weekly, which to review monthly, and how to never be blindsided at tax time again.</p>
+        </div>
+        <div class="learn-card">
+          <div class="learn-card-accent"></div>
+          <div class="learn-card-icon">💡</div>
+          <h3>Profit vs. Cash Flow</h3>
+          <p>Discover why a "profitable" business can still run out of money — and exactly how to prevent it from happening to yours.</p>
+        </div>
+        <div class="learn-card">
+          <div class="learn-card-accent"></div>
+          <div class="learn-card-icon">🎯</div>
+          <h3>Make Smarter Decisions</h3>
+          <p>Use your numbers to price confidently, cut costs strategically, and spot growth opportunities before your competitors do.</p>
+        </div>
+        <div class="learn-card">
+          <div class="learn-card-accent"></div>
+          <div class="learn-card-icon">⚙️</div>
+          <h3>The F.A.C.T. Method™</h3>
+          <p>Our signature 4-step framework for non-accountants — a simple, repeatable system for staying on top of your finances.</p>
+        </div>
+        <div class="learn-card">
+          <div class="learn-card-accent"></div>
+          <div class="learn-card-icon">📋</div>
+          <h3>Tools & Templates</h3>
+          <p>Walk away with ready-to-use templates and a cheat sheet you'll actually open — not one that gathers dust in a folder.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Who Is This For -->
+  <div class="who-section">
+    <div class="who-inner">
+      <p class="section-tag">Who Should Join</p>
+      <h2 class="section-h2">This workshop is for you if…</h2>
+      <div class="who-grid">
+        <div class="who-card">
+          <div class="who-check">✓</div>
+          <p>Your accountant talks and you nod politely — but understand nothing</p>
+        </div>
+        <div class="who-card">
+          <div class="who-check">✓</div>
+          <p>You've been avoiding looking at your financial reports</p>
+        </div>
+        <div class="who-card">
+          <div class="who-check">✓</div>
+          <p>You're not sure if your business is actually profitable</p>
+        </div>
+        <div class="who-card">
+          <div class="who-check">✓</div>
+          <p>You want to grow but don't know what your numbers can support</p>
+        </div>
+        <div class="who-card">
+          <div class="who-check">✓</div>
+          <p>You're starting a business and want to build it right from day one</p>
+        </div>
+        <div class="who-card">
+          <div class="who-check">✓</div>
+          <p>You manage a team and need to understand financial results</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Details Strip -->
+  <div class="details-strip">
+    <div class="details-inner">
+      <div class="detail-item">
+        <div class="detail-icon">📍</div>
+        <div class="detail-label">Location</div>
+        <div class="detail-value">Bacolod City<br><span style="color:#AAA;font-size:0.82rem;font-weight:600;">Venue TBA</span></div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-icon">📅</div>
+        <div class="detail-label">Date</div>
+        <div class="detail-value">To Be Confirmed<br><span style="color:#AAA;font-size:0.82rem;font-weight:600;">Waitlist notified first</span></div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-icon">⏱</div>
+        <div class="detail-label">Duration</div>
+        <div class="detail-value">Half-day or Full-day<br><span style="color:#AAA;font-size:0.82rem;font-weight:600;">Format TBA</span></div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-icon">👥</div>
+        <div class="detail-label">Group Size</div>
+        <div class="detail-value">Small Cohort<br><span style="color:#AAA;font-size:0.82rem;font-weight:600;">Limited & Interactive</span></div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-icon">🎓</div>
+        <div class="detail-label">Credential</div>
+        <div class="detail-value">Certificate<br><span style="color:#AAA;font-size:0.82rem;font-weight:600;">Included</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Coach Placeholder -->
+  <div class="coach-section">
+    <div class="coach-inner">
+      <div class="coach-avatar">🎤</div>
+      <div class="coach-text">
+        <p class="section-tag">Your Facilitator</p>
+        <div class="coach-name">Coming Soon <em>— Coach to be announced</em></div>
+        <p class="coach-bio">
+          Our workshop will be facilitated by an expert trainer with real-world experience in business finance and adult learning.
+          Details will be shared with waitlist members first — so sign up to be in the know! 🌟
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="color-bar"></div>
+
+  <!-- Footer CTA -->
+  <div class="footer-cta">
+    <h2>Don't wait until your finances are a mess.</h2>
+    <p>Join the waitlist today. Be the first to register when the date is set.<br />Your business deserves clarity — and so do you.</p>
+    <button class="btn-cta" onclick="window.scrollTo({top:0,behavior:'smooth'})">Join the Waitlist Now 🔥</button>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>The Spark Bacolod</strong> &nbsp;·&nbsp; Ignite · Inspire · Transform &nbsp;·&nbsp; Bacolod City, Negros Occidental, Philippines &nbsp;·&nbsp; © 2026</p>
+  </footer>
+
+  <script>
+    function handleSubmit() {
+      const name  = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      if (!name)                        { alert('Please enter your name.'); return; }
+      if (!email || !email.includes('@')) { alert('Please enter a valid email address.'); return; }
+      document.getElementById('form-content').style.display = 'none';
+      document.getElementById('success-state').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
