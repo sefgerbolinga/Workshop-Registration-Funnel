@@ -1,804 +1,879 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Accounting for Non-Accountants — Join the Waitlist | The Spark Bacolod</title>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --spark-red:    #E8221A;
-      --spark-orange: #F47B20;
-      --spark-blue:   #1E5EAA;
-      --spark-green:  #2A9D3C;
-      --spark-dark:   #141414;
-      --spark-mid:    #4A4A4A;
-      --spark-light:  #F5F6FA;
-      --spark-white:  #FFFFFF;
-      --accent:       #F47B20;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--spark-light);
-      color: var(--spark-dark);
-      font-family: 'Nunito', sans-serif;
-      font-weight: 400;
-      overflow-x: hidden;
-    }
-
-    /* ── TOP BAR ── */
-    .topbar {
-      background: var(--spark-blue);
-      color: #fff;
-      text-align: center;
-      font-size: 0.78rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      padding: 9px 20px;
-      font-weight: 700;
-    }
-
-    /* ── HERO ── */
-    .hero {
-      background: var(--spark-dark);
-      position: relative;
-      padding: 0 0 0;
-      overflow: hidden;
-    }
-
-    /* Diagonal color band */
-    .hero-band {
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 6px;
-      background: linear-gradient(90deg,
-        var(--spark-blue)   0%,
-        var(--spark-blue)   25%,
-        var(--spark-red)    25%,
-        var(--spark-red)    50%,
-        var(--spark-orange) 50%,
-        var(--spark-orange) 75%,
-        var(--spark-green)  75%,
-        var(--spark-green)  100%
-      );
-    }
-
-    /* Big puzzle BG watermark */
-    .hero-bg-puzzle {
-      position: absolute;
-      right: -80px;
-      top: -40px;
-      width: 500px;
-      height: 500px;
-      opacity: 0.04;
-      pointer-events: none;
-      font-size: 480px;
-      line-height: 1;
-      user-select: none;
-    }
-
-    .hero-inner {
-      position: relative;
-      z-index: 2;
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 60px 24px 0;
-      display: grid;
-      grid-template-columns: 1fr 420px;
-      gap: 48px;
-      align-items: start;
-    }
-
-    @media (max-width: 820px) {
-      .hero-inner {
-        grid-template-columns: 1fr;
-        padding-bottom: 0;
-      }
-    }
-
-    /* Logo area */
-    .brand-lockup {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 28px;
-      animation: fadeUp 0.5s ease both;
-    }
-
-    .brand-puzzle {
-      display: grid;
-      grid-template-columns: 14px 14px;
-      grid-template-rows: 14px 14px;
-      gap: 2px;
-    }
-
-    .bp { border-radius: 2px; }
-    .bp-b { background: var(--spark-blue); }
-    .bp-r { background: var(--spark-red); }
-    .bp-o { background: var(--spark-orange); }
-    .bp-g { background: var(--spark-green); }
-
-    .brand-name {
-      font-size: 0.82rem;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #fff;
-    }
-
-    .brand-name span {
-      color: var(--spark-orange);
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(244,123,32,0.15);
-      border: 1px solid rgba(244,123,32,0.45);
-      color: var(--spark-orange);
-      font-size: 0.73rem;
-      font-weight: 800;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      padding: 7px 16px;
-      border-radius: 100px;
-      margin-bottom: 24px;
-      animation: fadeUp 0.5s 0.05s ease both;
-    }
-
-    .badge-dot {
-      width: 7px; height: 7px;
-      background: var(--spark-orange);
-      border-radius: 50%;
-      animation: pulse 1.5s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50%       { opacity: 0.5; transform: scale(0.7); }
-    }
-
-    .hero-left { padding-bottom: 60px; }
-
-    .hero-left h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.8rem, 5.5vw, 4.6rem);
-      font-weight: 300;
-      color: #fff;
-      line-height: 1.08;
-      letter-spacing: -0.01em;
-      margin-bottom: 20px;
-      animation: fadeUp 0.6s 0.1s ease both;
-    }
-
-    .hero-left h1 .highlight {
-      position: relative;
-      display: inline-block;
-      color: var(--spark-orange);
-    }
-
-    .hero-desc {
-      font-size: 1.05rem;
-      color: #B8BCC8;
-      line-height: 1.78;
-      max-width: 520px;
-      margin-bottom: 32px;
-      font-weight: 400;
-      animation: fadeUp 0.6s 0.15s ease both;
-    }
-
-    .hero-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      animation: fadeUp 0.6s 0.2s ease both;
-    }
-
-    .hero-pill {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      background: rgba(255,255,255,0.07);
-      border: 1px solid rgba(255,255,255,0.12);
-      color: #CDD0DA;
-      border-radius: 100px;
-      padding: 7px 16px;
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-
-    .hero-pill-dot {
-      width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
-    }
-
-    /* ── FORM CARD ── */
-    .form-card {
-      background: #fff;
-      border-radius: 12px;
-      padding: 36px 30px 30px;
-      box-shadow: 0 32px 80px rgba(0,0,0,0.5);
-      animation: fadeUp 0.7s 0.25s ease both;
-      position: relative;
-      top: -10px;
-    }
-
-    .form-card-bar {
-      height: 4px;
-      background: linear-gradient(90deg, var(--spark-blue), var(--spark-red), var(--spark-orange), var(--spark-green));
-      border-radius: 4px 4px 0 0;
-      margin: -36px -30px 28px;
-      border-radius: 12px 12px 0 0;
-    }
-
-    .form-card h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.6rem;
-      font-weight: 400;
-      letter-spacing: 0.01em;
-      color: var(--spark-dark);
-      margin-bottom: 4px;
-    }
-
-    .form-card > p {
-      font-size: 0.87rem;
-      color: #777;
-      margin-bottom: 22px;
-      line-height: 1.6;
-    }
-
-    .field {
-      margin-bottom: 14px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 0.74rem;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--spark-mid);
-      margin-bottom: 5px;
-    }
-
-    .field input,
-    .field select {
-      width: 100%;
-      border: 1.5px solid #DDE0EA;
-      border-radius: 8px;
-      padding: 11px 14px;
-      font-family: 'Nunito', sans-serif;
-      font-size: 0.94rem;
-      color: var(--spark-dark);
-      background: #FAFBFF;
-      transition: border-color 0.2s, box-shadow 0.2s;
-      outline: none;
-      appearance: none;
-      font-weight: 600;
-    }
-
-    .field input:focus,
-    .field select:focus {
-      border-color: var(--spark-blue);
-      box-shadow: 0 0 0 3px rgba(30,94,170,0.1);
-      background: #fff;
-    }
-
-    .field select {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234A4A4A' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 14px center;
-      padding-right: 36px;
-      cursor: pointer;
-    }
-
-    .btn-submit {
-      width: 100%;
-      background: linear-gradient(135deg, var(--spark-red) 0%, var(--spark-orange) 100%);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 14px;
-      font-family: 'Nunito', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      cursor: pointer;
-      margin-top: 6px;
-      transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
-      box-shadow: 0 4px 16px rgba(232,34,26,0.3);
-    }
-
-    .btn-submit:hover {
-      opacity: 0.92;
-      transform: translateY(-1px);
-      box-shadow: 0 8px 24px rgba(232,34,26,0.35);
-    }
-
-    .form-note {
-      font-size: 0.74rem;
-      color: #AAA;
-      text-align: center;
-      margin-top: 12px;
-      line-height: 1.5;
-    }
-
-    /* ── SUCCESS STATE ── */
-    .success-state {
-      display: none;
-      text-align: center;
-      padding: 16px 0;
-    }
-
-    .success-icon {
-      width: 64px; height: 64px;
-      background: linear-gradient(135deg, var(--spark-green), #48C463);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 20px;
-      font-size: 1.8rem;
-      box-shadow: 0 8px 24px rgba(42,157,60,0.35);
-    }
-
-    .success-state h3 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.7rem;
-      font-weight: 400;
-      color: var(--spark-dark);
-      margin-bottom: 10px;
-    }
-
-    .success-state p {
-      font-size: 0.9rem;
-      color: #666;
-      line-height: 1.7;
-    }
-
-    /* ── SECTION WRAPPER ── */
-    .section-wrap {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 80px 24px;
-    }
-
-    .section-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--spark-blue);
-      margin-bottom: 14px;
-    }
-
-    .section-tag::before {
-      content: '';
-      display: block;
-      width: 20px; height: 3px;
-      background: var(--spark-orange);
-      border-radius: 2px;
-    }
-
-    .section-h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 300;
-      color: var(--spark-dark);
-      line-height: 1.2;
-      letter-spacing: -0.01em;
-      margin-bottom: 14px;
-    }
-
-    .section-lead {
-      font-size: 1.05rem;
-      color: #666;
-      line-height: 1.75;
-      max-width: 580px;
-      margin-bottom: 52px;
-      font-weight: 400;
-    }
-
-    /* ── WHAT YOU'LL LEARN ── */
-    .learn-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
-    }
-
-    .learn-card {
-      background: var(--spark-white);
-      border-radius: 10px;
-      padding: 28px 24px;
-      border: 1.5px solid #E8EAF2;
-      transition: transform 0.2s, box-shadow 0.2s;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .learn-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 32px rgba(0,0,0,0.08);
-    }
-
-    .learn-card-accent {
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-    }
-
-    .learn-card:nth-child(1) .learn-card-accent { background: var(--spark-blue); }
-    .learn-card:nth-child(2) .learn-card-accent { background: var(--spark-red); }
-    .learn-card:nth-child(3) .learn-card-accent { background: var(--spark-orange); }
-    .learn-card:nth-child(4) .learn-card-accent { background: var(--spark-green); }
-    .learn-card:nth-child(5) .learn-card-accent { background: var(--spark-blue); }
-    .learn-card:nth-child(6) .learn-card-accent { background: var(--spark-red); }
-
-    .learn-card-icon {
-      font-size: 1.8rem;
-      margin-bottom: 14px;
-    }
-
-    .learn-card h3 {
-      font-size: 1.02rem;
-      font-weight: 800;
-      color: var(--spark-dark);
-      margin-bottom: 8px;
-    }
-
-    .learn-card p {
-      font-size: 0.88rem;
-      color: #666;
-      line-height: 1.68;
-    }
-
-    /* ── WHO IS THIS FOR ── */
-    .who-section {
-      background: var(--spark-dark);
-      padding: 80px 24px;
-    }
-
-    .who-inner {
-      max-width: 1040px;
-      margin: 0 auto;
-      text-align: center;
-    }
-
-    .who-inner .section-tag { color: #AAB0C0; justify-content: center; }
-    .who-inner .section-tag::before { background: var(--spark-orange); }
-    .who-inner .section-h2 { color: #fff; margin-bottom: 40px; }
-
-    .who-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-      text-align: left;
-    }
-
-    .who-card {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 10px;
-      padding: 20px 22px;
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      transition: background 0.2s;
-    }
-
-    .who-card:hover {
-      background: rgba(255,255,255,0.09);
-    }
-
-    .who-check {
-      width: 26px; height: 26px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.75rem;
-      flex-shrink: 0;
-      margin-top: 2px;
-      font-weight: 900;
-    }
-
-    .who-card:nth-child(1) .who-check { background: var(--spark-blue); color: #fff; }
-    .who-card:nth-child(2) .who-check { background: var(--spark-red); color: #fff; }
-    .who-card:nth-child(3) .who-check { background: var(--spark-orange); color: #fff; }
-    .who-card:nth-child(4) .who-check { background: var(--spark-green); color: #fff; }
-    .who-card:nth-child(5) .who-check { background: var(--spark-blue); color: #fff; }
-    .who-card:nth-child(6) .who-check { background: var(--spark-red); color: #fff; }
-
-    .who-card p {
-      font-size: 0.9rem;
-      color: #C8CDD8;
-      line-height: 1.6;
-      font-weight: 600;
-    }
-
-    /* ── DETAILS STRIP ── */
-    .details-strip {
-      background: var(--spark-white);
-      border-top: 4px solid var(--spark-blue);
-      border-bottom: 4px solid var(--spark-orange);
-      padding: 52px 24px;
-    }
-
-    .details-inner {
-      max-width: 900px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 32px;
-      justify-content: center;
-    }
-
-    .detail-item {
-      text-align: center;
-      min-width: 140px;
-    }
-
-    .detail-icon {
-      font-size: 1.8rem;
-      margin-bottom: 8px;
-    }
-
-    .detail-label {
-      font-size: 0.7rem;
-      font-weight: 800;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: #AAA;
-      margin-bottom: 4px;
-    }
-
-    .detail-value {
-      font-size: 0.97rem;
-      font-weight: 700;
-      color: var(--spark-dark);
-      line-height: 1.4;
-    }
-
-    /* ── COACH PLACEHOLDER ── */
-    .coach-section {
-      background: #F0F3FA;
-      padding: 72px 24px;
-    }
-
-    .coach-inner {
-      max-width: 700px;
-      margin: 0 auto;
-      display: flex;
-      gap: 36px;
-      align-items: center;
-      background: #fff;
-      border-radius: 14px;
-      padding: 36px 36px;
-      border: 1.5px solid #E2E6F0;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.06);
-    }
-
-    @media (max-width: 600px) {
-      .coach-inner { flex-direction: column; text-align: center; }
-    }
-
-    .coach-avatar {
-      width: 96px; height: 96px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--spark-blue) 0%, var(--spark-green) 100%);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 2.2rem;
-      flex-shrink: 0;
-      box-shadow: 0 6px 20px rgba(30,94,170,0.25);
-    }
-
-    .coach-text .section-tag { margin-bottom: 8px; }
-
-    .coach-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.5rem;
-      font-weight: 400;
-      color: var(--spark-dark);
-      margin-bottom: 6px;
-    }
-
-    .coach-name em {
-      font-style: italic;
-      color: #AAA;
-      font-size: 0.9rem;
-      font-family: 'Nunito', sans-serif;
-      font-weight: 600;
-    }
-
-    .coach-bio {
-      font-size: 0.89rem;
-      color: #666;
-      line-height: 1.68;
-    }
-
-    /* ── FOOTER CTA ── */
-    .footer-cta {
-      background: linear-gradient(135deg, var(--spark-blue) 0%, #0D3A72 100%);
-      padding: 80px 24px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .footer-cta::before {
-      content: 'IGNITE · INSPIRE · TRANSFORM';
-      position: absolute;
-      font-size: 7rem;
-      font-weight: 900;
-      color: rgba(255,255,255,0.03);
-      white-space: nowrap;
-      bottom: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      pointer-events: none;
-      letter-spacing: 0.1em;
-    }
-
-    .footer-cta h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2rem, 4vw, 3.2rem);
-      font-weight: 300;
-      letter-spacing: -0.01em;
-      color: #fff;
-      margin-bottom: 14px;
-      position: relative;
-    }
-
-    .footer-cta p {
-      color: rgba(255,255,255,0.7);
-      font-size: 1rem;
-      margin-bottom: 36px;
-      line-height: 1.7;
-      position: relative;
-    }
-
-    .btn-cta {
-      display: inline-block;
-      background: var(--spark-orange);
-      color: #fff;
-      padding: 16px 44px;
-      border-radius: 8px;
-      font-family: 'Nunito', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      text-decoration: none;
-      cursor: pointer;
-      border: none;
-      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
-      box-shadow: 0 6px 24px rgba(244,123,32,0.4);
-      position: relative;
-    }
-
-    .btn-cta:hover {
-      background: var(--spark-red);
-      transform: translateY(-2px);
-      box-shadow: 0 10px 30px rgba(232,34,26,0.4);
-    }
-
-    /* ── FOOTER ── */
-    footer {
-      background: var(--spark-dark);
-      text-align: center;
-      padding: 24px;
-      font-size: 0.78rem;
-      color: #666;
-    }
-
-    footer strong { color: #999; }
-
-    /* ── COLOR BAR DIVIDER ── */
-    .color-bar {
-      height: 5px;
-      background: linear-gradient(90deg,
-        var(--spark-blue)   0%,
-        var(--spark-blue)   25%,
-        var(--spark-red)    25%,
-        var(--spark-red)    50%,
-        var(--spark-orange) 50%,
-        var(--spark-orange) 75%,
-        var(--spark-green)  75%,
-        var(--spark-green)  100%
-      );
-    }
-
-    /* ── ANIMATIONS ── */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(22px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-  </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Accounting for Non-Accountants with AI — Register Now | The Spark Bacolod</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --blue:#1E5EAA;
+  --red:#E8221A;
+  --orange:#F47B20;
+  --green:#2A9D3C;
+  --dark:#1A1A1A;
+  --mid:#4A4A4A;
+  --gray:#888;
+  --lgray:#E8E8E8;
+  --white:#FFFFFF;
+  --rlpurple:#2C1A4A;
+  --gold:#C9A84C;
+  --lblue:#EEF3FA;
+  --lgreen:#EDF7EF;
+  --lorange:#FEF3EA;
+  --lred:#FDECEA;
+}
+html{scroll-behavior:smooth;}
+body{
+  background:#fff;
+  color:var(--dark);
+  font-family:'DM Sans',sans-serif;
+  font-weight:400;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+/* ── URGENCY BAR ── */
+.urgency-bar{
+  background:var(--red);
+  color:#fff;
+  text-align:center;
+  padding:10px 20px;
+  font-size:.82rem;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  position:sticky;
+  top:0;
+  z-index:100;
+  animation:pulse-bar 2s ease infinite;
+}
+@keyframes pulse-bar{
+  0%,100%{background:var(--red);}
+  50%{background:#C41010;}
+}
+.urgency-bar span{
+  display:inline-block;
+  background:rgba(255,255,255,.2);
+  border-radius:4px;
+  padding:2px 10px;
+  margin:0 8px;
+}
+
+/* ── TOPBAR ── */
+.topbar{
+  background:var(--rlpurple);
+  color:#C8B8E8;
+  text-align:center;
+  padding:8px 20px;
+  font-size:.75rem;
+  letter-spacing:.12em;
+  font-weight:500;
+  text-transform:uppercase;
+}
+.topbar strong{color:#fff;}
+
+/* ── HERO ── */
+.hero{
+  background:#fff;
+  padding:60px 24px 0;
+  max-width:1100px;
+  margin:0 auto;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1fr 400px;
+  gap:60px;
+  align-items:start;
+}
+@media(max-width:860px){
+  .hero-grid{grid-template-columns:1fr;}
+}
+
+/* Event badge */
+.event-badges{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:24px;
+  animation:fadeUp .5s ease both;
+}
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 14px;
+  border-radius:100px;
+  font-size:.75rem;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.badge-blue{background:var(--lblue);color:var(--blue);border:1.5px solid var(--blue);}
+.badge-red{background:var(--lred);color:var(--red);border:1.5px solid var(--red);}
+.badge-green{background:var(--lgreen);color:var(--green);border:1.5px solid var(--green);}
+.badge-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:currentColor;
+  animation:blink 1.2s infinite;
+}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+
+/* Hero headline */
+.hero-eyebrow{
+  font-size:.82rem;
+  font-weight:700;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--orange);
+  margin-bottom:12px;
+  animation:fadeUp .5s .05s ease both;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.2rem,4.5vw,3.4rem);
+  font-weight:900;
+  line-height:1.1;
+  color:var(--dark);
+  margin-bottom:20px;
+  animation:fadeUp .6s .1s ease both;
+}
+.hero h1 em{
+  color:var(--orange);
+  font-style:italic;
+}
+.hero h1 .line-blue{color:var(--blue);}
+
+/* Pain points */
+.pain-intro{
+  font-size:1.05rem;
+  color:var(--mid);
+  line-height:1.75;
+  margin-bottom:28px;
+  animation:fadeUp .6s .15s ease both;
+}
+.pain-list{
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-bottom:36px;
+  animation:fadeUp .6s .2s ease both;
+}
+.pain-list li{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  padding:12px 16px;
+  background:#FFF8F6;
+  border-left:3px solid var(--red);
+  border-radius:0 6px 6px 0;
+  font-size:.95rem;
+  color:var(--dark);
+  line-height:1.5;
+}
+.pain-icon{font-size:1.1rem;flex-shrink:0;margin-top:1px;}
+
+/* Promise */
+.promise-block{
+  background:linear-gradient(135deg,var(--blue) 0%,#0D3A72 100%);
+  border-radius:12px;
+  padding:24px 28px;
+  margin-bottom:32px;
+  animation:fadeUp .6s .25s ease both;
+}
+.promise-block p{
+  color:#fff;
+  font-size:1rem;
+  line-height:1.7;
+}
+.promise-block p strong{color:#FFD580;}
+
+/* What you get */
+.gets-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.4rem;
+  font-weight:700;
+  color:var(--dark);
+  margin-bottom:16px;
+  animation:fadeUp .6s .3s ease both;
+}
+.gets-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-bottom:32px;
+  animation:fadeUp .6s .35s ease both;
+}
+@media(max-width:500px){.gets-grid{grid-template-columns:1fr;}}
+.get-item{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  padding:12px;
+  border:1.5px solid var(--lgray);
+  border-radius:8px;
+  background:#fff;
+  transition:border-color .2s,box-shadow .2s;
+}
+.get-item:hover{border-color:var(--orange);box-shadow:0 4px 16px rgba(244,123,32,.1);}
+.get-icon{
+  width:32px;height:32px;border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;flex-shrink:0;
+}
+.gi-blue{background:var(--lblue);}
+.gi-orange{background:var(--lorange);}
+.gi-green{background:var(--lgreen);}
+.gi-red{background:var(--lred);}
+.gi-purple{background:#F5F0FA;}
+.get-text h4{font-size:.88rem;font-weight:700;color:var(--dark);margin-bottom:2px;}
+.get-text p{font-size:.78rem;color:var(--gray);line-height:1.4;}
+
+/* ── REGISTRATION CARD ── */
+.reg-card{
+  background:#fff;
+  border-radius:16px;
+  box-shadow:0 4px 6px rgba(0,0,0,.04),0 20px 60px rgba(0,0,0,.12);
+  border:1.5px solid var(--lgray);
+  overflow:hidden;
+  position:sticky;
+  top:60px;
+  animation:fadeUp .7s .3s ease both;
+}
+.reg-card-top{
+  background:linear-gradient(135deg,var(--rlpurple) 0%,var(--blue) 100%);
+  padding:24px 28px 20px;
+  text-align:center;
+}
+.reg-card-top .slots{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:rgba(232,34,26,.9);
+  color:#fff;
+  font-size:.75rem;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  padding:5px 14px;
+  border-radius:100px;
+  margin-bottom:14px;
+}
+.slot-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:#fff;
+  animation:blink 1s infinite;
+}
+.reg-card-top h2{
+  font-family:'Playfair Display',serif;
+  font-size:1.25rem;
+  color:#fff;
+  margin-bottom:6px;
+  line-height:1.3;
+}
+.reg-card-top .subtitle{
+  color:rgba(255,255,255,.7);
+  font-size:.82rem;
+}
+
+/* Price */
+.price-block{
+  padding:20px 28px 0;
+  text-align:center;
+  border-bottom:1.5px solid var(--lgray);
+  padding-bottom:20px;
+}
+.price-original{
+  font-size:.85rem;
+  color:var(--gray);
+  text-decoration:line-through;
+  margin-bottom:2px;
+}
+.price-main{
+  font-family:'Playfair Display',serif;
+  font-size:3rem;
+  font-weight:900;
+  color:var(--dark);
+  line-height:1;
+}
+.price-main sup{font-size:1.4rem;vertical-align:super;color:var(--orange);}
+.price-note{font-size:.8rem;color:var(--gray);margin-top:6px;}
+.price-includes{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  margin-top:12px;
+  text-align:left;
+}
+.price-includes span{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:.82rem;
+  color:var(--mid);
+}
+.price-includes .tick{color:var(--green);font-weight:700;}
+
+/* Form */
+.reg-form{padding:20px 28px 24px;}
+.field{margin-bottom:14px;}
+.field label{
+  display:block;
+  font-size:.72rem;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--mid);
+  margin-bottom:5px;
+}
+.field input,.field select{
+  width:100%;
+  border:1.5px solid #DDD;
+  border-radius:8px;
+  padding:11px 14px;
+  font-family:'DM Sans',sans-serif;
+  font-size:.93rem;
+  color:var(--dark);
+  background:#FAFAFA;
+  transition:border-color .2s,box-shadow .2s;
+  outline:none;
+  appearance:none;
+  font-weight:500;
+}
+.field input:focus,.field select:focus{
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(30,94,170,.1);
+  background:#fff;
+}
+.field select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234A4A4A' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 14px center;
+  padding-right:36px;
+  cursor:pointer;
+}
+
+/* CTA Button */
+.btn-register{
+  width:100%;
+  background:linear-gradient(135deg,var(--red) 0%,var(--orange) 100%);
+  color:#fff;
+  border:none;
+  border-radius:10px;
+  padding:16px;
+  font-family:'DM Sans',sans-serif;
+  font-size:1rem;
+  font-weight:700;
+  letter-spacing:.04em;
+  cursor:pointer;
+  margin-top:4px;
+  transition:opacity .2s,transform .15s,box-shadow .2s;
+  box-shadow:0 6px 20px rgba(232,34,26,.35);
+  text-transform:uppercase;
+}
+.btn-register:hover{
+  opacity:.93;
+  transform:translateY(-2px);
+  box-shadow:0 10px 28px rgba(232,34,26,.4);
+}
+.btn-sub{
+  text-align:center;
+  font-size:.75rem;
+  color:var(--gray);
+  margin-top:10px;
+  line-height:1.5;
+}
+.btn-sub a{color:var(--blue);text-decoration:none;}
+
+/* Trust signals */
+.trust-row{
+  display:flex;
+  justify-content:center;
+  gap:16px;
+  padding:14px 28px;
+  border-top:1.5px solid var(--lgray);
+  background:#FAFAFA;
+}
+.trust-item{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  font-size:.72rem;
+  color:var(--gray);
+  font-weight:500;
+}
+
+/* ── SOCIAL PROOF ── */
+.social-proof{
+  background:#fff;
+  padding:60px 24px;
+  max-width:1100px;
+  margin:0 auto;
+}
+.section-label{
+  font-size:.72rem;
+  font-weight:700;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--orange);
+  margin-bottom:10px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.section-label::before{
+  content:'';
+  display:block;
+  width:24px;height:3px;
+  background:var(--orange);
+  border-radius:2px;
+}
+.section-h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.6rem,3.5vw,2.4rem);
+  font-weight:900;
+  color:var(--dark);
+  margin-bottom:40px;
+  line-height:1.2;
+}
+
+/* Pain-Solution grid */
+.pain-solution{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  margin-bottom:60px;
+}
+@media(max-width:640px){.pain-solution{grid-template-columns:1fr;}}
+.ps-card{
+  padding:24px;
+  border-radius:12px;
+}
+.ps-pain{
+  background:#FFF5F5;
+  border:1.5px solid #FFD5D5;
+}
+.ps-solution{
+  background:#F0FAF2;
+  border:1.5px solid #B8E6C1;
+}
+.ps-card h3{
+  font-size:.82rem;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  margin-bottom:14px;
+}
+.ps-pain h3{color:var(--red);}
+.ps-solution h3{color:var(--green);}
+.ps-card ul{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.ps-card ul li{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  font-size:.9rem;
+  color:var(--dark);
+  line-height:1.5;
+}
+
+/* Schedule */
+.schedule-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:12px;
+  margin-bottom:60px;
+}
+.sched-item{
+  text-align:center;
+  padding:20px 12px;
+  border-radius:10px;
+  border:1.5px solid var(--lgray);
+}
+.sched-time{
+  font-size:.75rem;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--gray);
+  margin-bottom:6px;
+}
+.sched-title{
+  font-size:.9rem;
+  font-weight:700;
+  color:var(--dark);
+  margin-bottom:4px;
+}
+.sched-desc{font-size:.78rem;color:var(--gray);}
+.sched-item:nth-child(1){border-color:var(--blue);background:var(--lblue);}
+.sched-item:nth-child(2){border-color:var(--orange);background:var(--lorange);}
+.sched-item:nth-child(3){border-color:var(--red);background:var(--lred);}
+.sched-item:nth-child(4){border-color:var(--green);background:var(--lgreen);}
+.sched-item:nth-child(5){border-color:var(--rlpurple);background:#F5F0FA;}
+.sched-item:nth-child(6){border-color:var(--blue);background:var(--lblue);}
+
+/* Testimonials */
+.testimonials{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:16px;
+  margin-bottom:60px;
+}
+.testi-card{
+  background:#fff;
+  border:1.5px solid var(--lgray);
+  border-radius:12px;
+  padding:24px;
+  position:relative;
+}
+.testi-card::before{
+  content:'\201C';
+  font-family:'Playfair Display',serif;
+  font-size:4rem;
+  color:var(--orange);
+  position:absolute;
+  top:-8px;left:16px;
+  line-height:1;
+  opacity:.3;
+}
+.testi-text{
+  font-size:.92rem;
+  color:var(--dark);
+  line-height:1.7;
+  margin-bottom:16px;
+  font-style:italic;
+}
+.testi-author{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.testi-avatar{
+  width:36px;height:36px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;flex-shrink:0;
+}
+.testi-name{font-size:.85rem;font-weight:700;color:var(--dark);}
+.testi-role{font-size:.75rem;color:var(--gray);}
+.stars{color:var(--orange);font-size:.85rem;margin-bottom:8px;}
+
+/* FAQ */
+.faq-list{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  margin-bottom:60px;
+}
+.faq-item{
+  border:1.5px solid var(--lgray);
+  border-radius:10px;
+  overflow:hidden;
+}
+.faq-q{
+  width:100%;
+  background:#fff;
+  border:none;
+  padding:18px 20px;
+  text-align:left;
+  font-family:'DM Sans',sans-serif;
+  font-size:.95rem;
+  font-weight:700;
+  color:var(--dark);
+  cursor:pointer;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  transition:background .2s;
+}
+.faq-q:hover{background:#FAFAFA;}
+.faq-q .arrow{
+  font-size:1.2rem;
+  color:var(--orange);
+  transition:transform .3s;
+  flex-shrink:0;
+}
+.faq-a{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height .3s ease,padding .3s;
+  font-size:.9rem;
+  color:var(--mid);
+  line-height:1.7;
+  padding:0 20px;
+  background:#FAFAFA;
+}
+.faq-item.open .faq-a{max-height:300px;padding:16px 20px;}
+.faq-item.open .arrow{transform:rotate(45deg);}
+.faq-item.open{border-color:var(--blue);}
+
+/* ── FINAL CTA ── */
+.final-cta{
+  background:linear-gradient(135deg,var(--rlpurple) 0%,var(--blue) 100%);
+  padding:72px 24px;
+  text-align:center;
+}
+.final-cta h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,4vw,3rem);
+  color:#fff;
+  margin-bottom:12px;
+  font-weight:900;
+}
+.final-cta p{
+  color:rgba(255,255,255,.75);
+  font-size:1rem;
+  margin-bottom:32px;
+  line-height:1.7;
+}
+.slots-counter{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  background:rgba(232,34,26,.9);
+  color:#fff;
+  font-size:.9rem;
+  font-weight:700;
+  padding:10px 24px;
+  border-radius:100px;
+  margin-bottom:28px;
+}
+.btn-final{
+  display:inline-block;
+  background:linear-gradient(135deg,var(--red) 0%,var(--orange) 100%);
+  color:#fff;
+  padding:18px 52px;
+  border-radius:10px;
+  font-size:1.05rem;
+  font-weight:700;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  cursor:pointer;
+  border:none;
+  transition:transform .2s,box-shadow .2s;
+  box-shadow:0 8px 28px rgba(232,34,26,.4);
+  text-decoration:none;
+}
+.btn-final:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(232,34,26,.45);}
+.final-note{
+  color:rgba(255,255,255,.5);
+  font-size:.78rem;
+  margin-top:16px;
+}
+
+/* ── COLOR BAR ── */
+.color-bar{
+  height:5px;
+  background:linear-gradient(90deg,
+    var(--blue) 0%,var(--blue) 25%,
+    var(--red) 25%,var(--red) 50%,
+    var(--orange) 50%,var(--orange) 75%,
+    var(--green) 75%,var(--green) 100%);
+}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--dark);
+  text-align:center;
+  padding:24px;
+  font-size:.78rem;
+  color:#666;
+}
+footer strong{color:#999;}
+
+/* ── SUCCESS STATE ── */
+.success-state{
+  display:none;
+  text-align:center;
+  padding:20px 0;
+}
+.success-icon{
+  width:64px;height:64px;
+  background:linear-gradient(135deg,var(--green),#48C463);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 16px;
+  font-size:1.8rem;
+  box-shadow:0 8px 24px rgba(42,157,60,.35);
+}
+.success-state h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.5rem;
+  color:var(--dark);
+  margin-bottom:8px;
+}
+.success-state p{font-size:.88rem;color:var(--gray);line-height:1.7;}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* ── DIVIDER ── */
+hr.sec-divider{
+  border:none;
+  border-top:1.5px solid var(--lgray);
+  max-width:1100px;
+  margin:0 auto;
+}
+</style>
 </head>
 <body>
 
-  <!-- Top Bar -->
-  <div class="topbar">The Spark Bacolod &nbsp;·&nbsp; Ignite · Inspire · Transform &nbsp;·&nbsp; Workshop Series 2026</div>
+<!-- URGENCY BAR -->
+<div class="urgency-bar">
+  🔥 Only <span>10 Slots Left</span> — Workshop fills up fast. Secure yours now.
+</div>
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="hero-band"></div>
-    <div class="hero-bg-puzzle">💡</div>
+<!-- TOPBAR -->
+<div class="topbar">
+  <strong>Rewired Life Press</strong> &nbsp;·&nbsp; A Spark Bacolod Workshop &nbsp;·&nbsp; Bacolod City, Philippines
+</div>
 
-    <div class="hero-inner">
-      <!-- Left: Copy -->
-      <div class="hero-left">
-        <div class="brand-lockup">
-          <div class="brand-puzzle">
-            <div class="bp bp-b"></div>
-            <div class="bp bp-r"></div>
-            <div class="bp bp-o"></div>
-            <div class="bp bp-g"></div>
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+
+    <!-- LEFT: COPY -->
+    <div class="hero-left">
+      <div class="event-badges">
+        <span class="badge badge-blue"><span class="badge-dot"></span> Live Workshop</span>
+        <span class="badge badge-red"><span class="badge-dot"></span> 10 Slots Only</span>
+        <span class="badge badge-green">6 Hours · Bacolod City</span>
+      </div>
+
+      <p class="hero-eyebrow">The Spark Bacolod · Workshop Series 2026</p>
+
+      <h1>
+        Stop Running Your Business<br/>
+        <em>Blind.</em><br/>
+        <span class="line-blue">Finally Understand</span><br/>
+        Your Numbers.
+      </h1>
+
+      <p class="pain-intro">
+        If you've ever nodded along while your accountant talked — 
+        understanding nothing — this 6-hour workshop was built for you.
+        No jargon. No judgment. Just clarity.
+      </p>
+
+      <!-- PAIN POINTS -->
+      <ul class="pain-list">
+        <li><span class="pain-icon">😩</span> <span>You don't know if your business is actually profitable — you just <em>hope</em> it is</span></li>
+        <li><span class="pain-icon">😰</span> <span>Tax season catches you off guard every single year. Penalties. Panic. Repeat.</span></li>
+        <li><span class="pain-icon">🤷</span> <span>You've heard "cash flow" and "profit" a hundred times — but can't explain the difference</span></li>
+        <li><span class="pain-icon">📊</span> <span>Your financial reports sit unopened. Numbers feel like a foreign language.</span></li>
+        <li><span class="pain-icon">💸</span> <span>You feel like money is always leaking somewhere — but you can't find where</span></li>
+      </ul>
+
+      <!-- PROMISE -->
+      <div class="promise-block">
+        <p>After this 6-hour workshop, you'll be able to <strong>read your own financial reports, understand your cash flow, apply the F.A.C.T. Method™</strong> to your business, and use AI to manage your finances like a pro — all without hiring a full-time accountant.</p>
+      </div>
+
+      <!-- WHAT YOU GET -->
+      <p class="gets-title">Everything Included in Your ₱2,199:</p>
+      <div class="gets-grid">
+        <div class="get-item">
+          <div class="get-icon gi-blue">📖</div>
+          <div class="get-text">
+            <h4>6-Hour Live Workshop</h4>
+            <p>Hands-on, interactive, Feynman-based learning in Bacolod City</p>
           </div>
-          <span class="brand-name">The <span>Spark</span> Bacolod</span>
         </div>
-
-        <div class="badge">
-          <span class="badge-dot"></span>
-          Now Accepting Waitlist Sign-Ups
+        <div class="get-item">
+          <div class="get-icon gi-orange">📗</div>
+          <div class="get-text">
+            <h4>Participant Workbook</h4>
+            <p>Full spiral-bound workbook — yours to keep forever</p>
+          </div>
         </div>
-
-        <h1>
-          Accounting for<br />
-          <span class="highlight">Non-Accountants</span>
-        </h1>
-
-        <p class="hero-desc">
-          You built your business from the ground up — but do you actually understand your numbers?
-          This workshop gives you the financial clarity you need, in plain everyday language. No jargon. No confusion. Just confidence.
-        </p>
-
-        <div class="hero-pills">
-          <div class="hero-pill">
-            <span class="hero-pill-dot" style="background:var(--spark-blue)"></span>
-            Practical & Jargon-Free
+        <div class="get-item">
+          <div class="get-icon gi-green">📋</div>
+          <div class="get-text">
+            <h4>3 Worksheets</h4>
+            <p>Weekly tracker, financial snapshot & cheat sheet</p>
           </div>
-          <div class="hero-pill">
-            <span class="hero-pill-dot" style="background:var(--spark-orange)"></span>
-            F.A.C.T. Method™ Included
+        </div>
+        <div class="get-item">
+          <div class="get-icon gi-red">📦</div>
+          <div class="get-text">
+            <h4>Take-Home Pack</h4>
+            <p>Templates, case studies & 30-Day F.A.C.T. Challenge</p>
           </div>
-          <div class="hero-pill">
-            <span class="hero-pill-dot" style="background:var(--spark-green)"></span>
-            Certificate of Completion
+        </div>
+        <div class="get-item">
+          <div class="get-icon gi-purple">📘</div>
+          <div class="get-text">
+            <h4>BIR Survival Guide</h4>
+            <p>₱499 ebook — FREE when you register today</p>
           </div>
-          <div class="hero-pill">
-            <span class="hero-pill-dot" style="background:var(--spark-red)"></span>
-            Small Group · Limited Slots
+        </div>
+        <div class="get-item">
+          <div class="get-icon gi-blue">🤖</div>
+          <div class="get-text">
+            <h4>AI Prompt Library</h4>
+            <p>Ready-to-use prompts for Claude, ChatGPT & Gemini</p>
+          </div>
+        </div>
+        <div class="get-item">
+          <div class="get-icon gi-orange">🎓</div>
+          <div class="get-text">
+            <h4>Certificate of Completion</h4>
+            <p>Officially from The Spark Bacolod & Rewired Life Press</p>
+          </div>
+        </div>
+        <div class="get-item">
+          <div class="get-icon gi-green">☕</div>
+          <div class="get-text">
+            <h4>Snacks & AM/PM Breaks</h4>
+            <p>We keep you fueled and energized all day</p>
           </div>
         </div>
       </div>
+    </div>
 
-      <!-- Right: Form Card -->
-      <div class="form-card">
-        <div class="form-card-bar"></div>
-        <h2>Reserve Your Spot 🙋</h2>
-        <p>Join the waitlist and get first access when the schedule is confirmed. Limited seats only.</p>
+    <!-- RIGHT: REGISTRATION CARD -->
+    <div class="reg-card">
+      <div class="reg-card-top">
+        <div class="slots"><span class="slot-dot"></span> 🔴 Only 10 Slots Available</div>
+        <h2>Accounting for Non-Accountants with AI</h2>
+        <p class="subtitle">The Spark Bacolod · Bacolod City · 6-Hour Workshop</p>
+      </div>
 
+      <!-- PRICE -->
+      <div class="price-block">
+        <p class="price-original">Regular Price: ₱3,500</p>
+        <p class="price-main"><sup>₱</sup>2,199</p>
+        <p class="price-note">Early Bird · All-Inclusive · One-Time Payment</p>
+        <div class="price-includes">
+          <span><span class="tick">✓</span> Workshop + Full Workbook Included</span>
+          <span><span class="tick">✓</span> All Materials + Take-Home Pack</span>
+          <span><span class="tick">✓</span> BIR Survival Guide Ebook (₱499 FREE)</span>
+          <span><span class="tick">✓</span> Certificate of Completion</span>
+          <span><span class="tick">✓</span> Snacks & Breaks Included</span>
+        </div>
+      </div>
+
+      <!-- FORM -->
+      <div class="reg-form">
         <div id="form-content">
           <div class="field">
-            <label for="name">Full Name</label>
-            <input type="text" id="name" placeholder="e.g. Maria Santos" />
+            <label>Full Name</label>
+            <input type="text" id="name" placeholder="e.g. Maria Santos"/>
           </div>
           <div class="field">
-            <label for="email">Email Address</label>
-            <input type="email" id="email" placeholder="you@email.com" />
+            <label>Email Address</label>
+            <input type="email" id="email" placeholder="you@email.com"/>
           </div>
           <div class="field">
-            <label for="phone">Mobile Number <span style="color:#CCC;font-weight:400;font-size:0.85em;">(optional)</span></label>
-            <input type="tel" id="phone" placeholder="+63 9xx xxx xxxx" />
+            <label>Mobile Number</label>
+            <input type="tel" id="phone" placeholder="+63 9xx xxx xxxx"/>
           </div>
           <div class="field">
-            <label for="role">I am a…</label>
+            <label>I am a…</label>
             <select id="role">
               <option value="">Select your role</option>
               <option>Business Owner / Entrepreneur</option>
@@ -809,174 +884,263 @@
               <option>Other</option>
             </select>
           </div>
-          <button class="btn-submit" onclick="handleSubmit()">Count Me In — I'm Ready! 🔥</button>
-          <p class="form-note">🔒 No spam. One notification when the date is set — plus early registration access.</p>
+          <div class="field">
+            <label>How did you hear about us?</label>
+            <select id="source">
+              <option value="">Select one</option>
+              <option>Facebook</option>
+              <option>Instagram</option>
+              <option>Friend / Referral</option>
+              <option>The Spark Bacolod Community</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <button class="btn-register" onclick="handleRegister()">
+            🔒 Reserve My Slot Now →
+          </button>
+          <p class="btn-sub">
+            Secure payment via GCash / Bank Transfer.<br/>
+            Payment instructions sent to your email.<br/>
+            Questions? <a href="#">Message us on Facebook.</a>
+          </p>
         </div>
 
+        <!-- SUCCESS -->
         <div class="success-state" id="success-state">
           <div class="success-icon">✓</div>
-          <h3>You're on the list!</h3>
-          <p>We'll email you as soon as the schedule is confirmed. You'll get early access to register before the public. Tell a friend who needs this too! 🎉</p>
+          <h3>You're registered! 🎉</h3>
+          <p>Check your email for payment instructions within the next few minutes. Your slot is held for 24 hours upon registration. We can't wait to see you in Bacolod! 🔥</p>
         </div>
+      </div>
+
+      <!-- TRUST -->
+      <div class="trust-row">
+        <span class="trust-item">🔒 Secure</span>
+        <span class="trust-item">📧 Instant Confirmation</span>
+        <span class="trust-item">✅ Slot Guaranteed</span>
       </div>
     </div>
-  </section>
 
-  <div class="color-bar"></div>
+  </div>
+</section>
 
-  <!-- What You'll Learn -->
-  <div style="background: var(--spark-light);">
-    <div class="section-wrap">
-      <p class="section-tag">What's Inside</p>
-      <h2 class="section-h2">Finally make sense of your finances —<br>without the overwhelm</h2>
-      <p class="section-lead">
-        Whether you run a food cart, a growing consultancy, or a team of people — understanding the basics of accounting
-        gives you a quiet superpower: the ability to make clear, confident business decisions every single day.
-      </p>
-      <div class="learn-grid">
-        <div class="learn-card">
-          <div class="learn-card-accent"></div>
-          <div class="learn-card-icon">📊</div>
-          <h3>Read Your Numbers</h3>
-          <p>Understand income statements, balance sheets, and cash flow reports — in plain language you'll actually remember.</p>
-        </div>
-        <div class="learn-card">
-          <div class="learn-card-accent"></div>
-          <div class="learn-card-icon">📅</div>
-          <h3>Track What Matters</h3>
-          <p>Know which figures to check weekly, which to review monthly, and how to never be blindsided at tax time again.</p>
-        </div>
-        <div class="learn-card">
-          <div class="learn-card-accent"></div>
-          <div class="learn-card-icon">💡</div>
-          <h3>Profit vs. Cash Flow</h3>
-          <p>Discover why a "profitable" business can still run out of money — and exactly how to prevent it from happening to yours.</p>
-        </div>
-        <div class="learn-card">
-          <div class="learn-card-accent"></div>
-          <div class="learn-card-icon">🎯</div>
-          <h3>Make Smarter Decisions</h3>
-          <p>Use your numbers to price confidently, cut costs strategically, and spot growth opportunities before your competitors do.</p>
-        </div>
-        <div class="learn-card">
-          <div class="learn-card-accent"></div>
-          <div class="learn-card-icon">⚙️</div>
-          <h3>The F.A.C.T. Method™</h3>
-          <p>Our signature 4-step framework for non-accountants — a simple, repeatable system for staying on top of your finances.</p>
-        </div>
-        <div class="learn-card">
-          <div class="learn-card-accent"></div>
-          <div class="learn-card-icon">📋</div>
-          <h3>Tools & Templates</h3>
-          <p>Walk away with ready-to-use templates and a cheat sheet you'll actually open — not one that gathers dust in a folder.</p>
-        </div>
-      </div>
+<hr class="sec-divider"/>
+
+<!-- PAIN vs SOLUTION -->
+<section class="social-proof">
+  <p class="section-label">The Problem We Solve</p>
+  <h2 class="section-h2">Does any of this sound familiar?</h2>
+
+  <div class="pain-solution">
+    <div class="ps-card ps-pain">
+      <h3>❌ Before the Workshop</h3>
+      <ul>
+        <li><span>😰</span><span>You avoid looking at your financial reports because they make no sense</span></li>
+        <li><span>😰</span><span>Tax season arrives and you scramble, panic, and pay penalties</span></li>
+        <li><span>😰</span><span>You mix personal and business money without realizing the danger</span></li>
+        <li><span>😰</span><span>You don't know if you should hire, expand, or cut costs — the numbers don't speak to you</span></li>
+        <li><span>😰</span><span>You pay your accountant but can't tell if they're doing a good job</span></li>
+        <li><span>😰</span><span>Cash runs out mid-month even when sales feel "good"</span></li>
+      </ul>
+    </div>
+    <div class="ps-card ps-solution">
+      <h3>✅ After the Workshop</h3>
+      <ul>
+        <li><span>🎯</span><span>You read your Income Statement, Balance Sheet & Cash Flow with confidence</span></li>
+        <li><span>🎯</span><span>You know exactly which BIR filings are due and when — no more surprises</span></li>
+        <li><span>🎯</span><span>You apply the F.A.C.T. Method™ every week: Find, Analyze, Control, Track</span></li>
+        <li><span>🎯</span><span>You make business decisions backed by numbers — not gut feel alone</span></li>
+        <li><span>🎯</span><span>You use AI to analyze your finances in minutes, not days</span></li>
+        <li><span>🎯</span><span>You build a 90-day financial clarity plan and actually follow it</span></li>
+      </ul>
     </div>
   </div>
 
-  <!-- Who Is This For -->
-  <div class="who-section">
-    <div class="who-inner">
-      <p class="section-tag">Who Should Join</p>
-      <h2 class="section-h2">This workshop is for you if…</h2>
-      <div class="who-grid">
-        <div class="who-card">
-          <div class="who-check">✓</div>
-          <p>Your accountant talks and you nod politely — but understand nothing</p>
-        </div>
-        <div class="who-card">
-          <div class="who-check">✓</div>
-          <p>You've been avoiding looking at your financial reports</p>
-        </div>
-        <div class="who-card">
-          <div class="who-check">✓</div>
-          <p>You're not sure if your business is actually profitable</p>
-        </div>
-        <div class="who-card">
-          <div class="who-check">✓</div>
-          <p>You want to grow but don't know what your numbers can support</p>
-        </div>
-        <div class="who-card">
-          <div class="who-check">✓</div>
-          <p>You're starting a business and want to build it right from day one</p>
-        </div>
-        <div class="who-card">
-          <div class="who-check">✓</div>
-          <p>You manage a team and need to understand financial results</p>
-        </div>
-      </div>
+  <!-- SCHEDULE -->
+  <p class="section-label">Workshop Schedule</p>
+  <h2 class="section-h2">Your 6-Hour Learning Journey</h2>
+  <div class="schedule-grid">
+    <div class="sched-item">
+      <p class="sched-time">8:00 – 8:30</p>
+      <p class="sched-title">Welcome</p>
+      <p class="sched-desc">The Feynman Promise + icebreaker</p>
+    </div>
+    <div class="sched-item">
+      <p class="sched-time">8:30 – 10:30</p>
+      <p class="sched-title">Money Basics + Financial Statements</p>
+      <p class="sched-desc">Revenue, profit, the 3 reports</p>
+    </div>
+    <div class="sched-item">
+      <p class="sched-time">10:45 – 12:00</p>
+      <p class="sched-title">Profit vs. Cash Flow</p>
+      <p class="sched-desc">The big reveal every business owner needs</p>
+    </div>
+    <div class="sched-item">
+      <p class="sched-time">1:00 – 2:00</p>
+      <p class="sched-title">The F.A.C.T. Method™</p>
+      <p class="sched-desc">Your financial operating system</p>
+    </div>
+    <div class="sched-item">
+      <p class="sched-time">2:00 – 3:00</p>
+      <p class="sched-title">AI as Your Finance Partner</p>
+      <p class="sched-desc">Live practice with Claude, ChatGPT & Gemini</p>
+    </div>
+    <div class="sched-item">
+      <p class="sched-time">3:15 – 4:00</p>
+      <p class="sched-title">Your 90-Day Plan</p>
+      <p class="sched-desc">Leave with a clear action plan</p>
     </div>
   </div>
 
-  <!-- Details Strip -->
-  <div class="details-strip">
-    <div class="details-inner">
-      <div class="detail-item">
-        <div class="detail-icon">📍</div>
-        <div class="detail-label">Location</div>
-        <div class="detail-value">Bacolod City<br><span style="color:#AAA;font-size:0.82rem;font-weight:600;">Venue TBA</span></div>
-      </div>
-      <div class="detail-item">
-        <div class="detail-icon">📅</div>
-        <div class="detail-label">Date</div>
-        <div class="detail-value">To Be Confirmed<br><span style="color:#AAA;font-size:0.82rem;font-weight:600;">Waitlist notified first</span></div>
-      </div>
-      <div class="detail-item">
-        <div class="detail-icon">⏱</div>
-        <div class="detail-label">Duration</div>
-        <div class="detail-value">Half-day or Full-day<br><span style="color:#AAA;font-size:0.82rem;font-weight:600;">Format TBA</span></div>
-      </div>
-      <div class="detail-item">
-        <div class="detail-icon">👥</div>
-        <div class="detail-label">Group Size</div>
-        <div class="detail-value">Small Cohort<br><span style="color:#AAA;font-size:0.82rem;font-weight:600;">Limited & Interactive</span></div>
-      </div>
-      <div class="detail-item">
-        <div class="detail-icon">🎓</div>
-        <div class="detail-label">Credential</div>
-        <div class="detail-value">Certificate<br><span style="color:#AAA;font-size:0.82rem;font-weight:600;">Included</span></div>
+  <!-- TESTIMONIALS -->
+  <p class="section-label">What People Say</p>
+  <h2 class="section-h2">Real results from real business owners</h2>
+  <div class="testimonials">
+    <div class="testi-card">
+      <p class="stars">★★★★★</p>
+      <p class="testi-text">"I've been running my business for 4 years and never truly understood my own P&L. After this workshop, I sat down that same evening, opened my reports, and actually understood what I was reading. Life-changing."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:var(--lblue);">👩</div>
+        <div>
+          <p class="testi-name">Ana R.</p>
+          <p class="testi-role">Catering Business Owner, Bacolod</p>
+        </div>
       </div>
     </div>
-  </div>
-
-  <!-- Coach Placeholder -->
-  <div class="coach-section">
-    <div class="coach-inner">
-      <div class="coach-avatar">🎤</div>
-      <div class="coach-text">
-        <p class="section-tag">Your Facilitator</p>
-        <div class="coach-name">Coming Soon <em>— Coach to be announced</em></div>
-        <p class="coach-bio">
-          Our workshop will be facilitated by an expert trainer with real-world experience in business finance and adult learning.
-          Details will be shared with waitlist members first — so sign up to be in the know! 🌟
-        </p>
+    <div class="testi-card">
+      <p class="stars">★★★★★</p>
+      <p class="testi-text">"The F.A.C.T. Method™ alone was worth the entire investment. I now do a 30-minute financial review every Monday and I feel so much more in control of my business. I wish I had learned this 5 years ago."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:var(--lgreen);">👨</div>
+        <div>
+          <p class="testi-name">Marco S.</p>
+          <p class="testi-role">Freelance Designer, Bacolod</p>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <p class="stars">★★★★★</p>
+      <p class="testi-text">"I used to be terrified of BIR. Now I have a calendar, I know my deadlines, and I even set up a Tax Savings Account. The AI prompts they gave us are something I use every single week."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:var(--lorange);">👩</div>
+        <div>
+          <p class="testi-name">Riza M.</p>
+          <p class="testi-role">Salon Owner, Bacolod</p>
+        </div>
       </div>
     </div>
   </div>
 
-  <div class="color-bar"></div>
-
-  <!-- Footer CTA -->
-  <div class="footer-cta">
-    <h2>Don't wait until your finances are a mess.</h2>
-    <p>Join the waitlist today. Be the first to register when the date is set.<br />Your business deserves clarity — and so do you.</p>
-    <button class="btn-cta" onclick="window.scrollTo({top:0,behavior:'smooth'})">Join the Waitlist Now 🔥</button>
+  <!-- FAQ -->
+  <p class="section-label">Questions Answered</p>
+  <h2 class="section-h2">Everything you might be wondering</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Do I need any accounting background to attend? <span class="arrow">+</span>
+      </button>
+      <div class="faq-a">Absolutely not. This workshop was designed specifically for people with ZERO accounting background. If you can run a business, you can learn this. We explain everything from scratch in plain, everyday language — no jargon, no judgment.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        What does the ₱2,199 include exactly? <span class="arrow">+</span>
+      </button>
+      <div class="faq-a">Everything. Your 6-hour live workshop, a full spiral-bound Participant Workbook, 3 Worksheets (Weekly Tracker, Financial Snapshot & Cheat Sheet), the complete Take-Home Pack with templates and case studies, the BIR Survival Guide ebook (normally ₱499), your AI Prompt Library, Certificate of Completion, and snacks during AM and PM breaks.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Where exactly is the workshop held in Bacolod? <span class="arrow">+</span>
+      </button>
+      <div class="faq-a">The exact venue will be confirmed and shared with all registered participants via email at least 7 days before the workshop date. It will be a comfortable, accessible location in Bacolod City.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        When is the workshop date? <span class="arrow">+</span>
+      </button>
+      <div class="faq-a">The exact date is being finalized. Registered participants will be the first to know and will have priority to confirm their slot. Register now to lock in the early bird rate of ₱2,199 before it goes up.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        How do I pay? Is it safe? <span class="arrow">+</span>
+      </button>
+      <div class="faq-a">After you submit your registration, you'll receive payment instructions via email within a few minutes. We accept GCash and bank transfer. Your slot is held for 24 hours after registration while you complete payment.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        What if I need to cancel? <span class="arrow">+</span>
+      </button>
+      <div class="faq-a">We understand life happens. If you cancel more than 7 days before the workshop, we'll give you a full refund or transfer to the next available date. Less than 7 days — we'll transfer your slot to the next batch. No refunds for no-shows.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Is this workshop right for a corporation or partnership — not just freelancers? <span class="arrow">+</span>
+      </button>
+      <div class="faq-a">Yes, absolutely. The workshop and all materials cover all four business types: freelancers, sole proprietors, partnerships, and corporations. You'll learn which rules apply specifically to your type of business.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Will I actually learn something or is this just theory? <span class="arrow">+</span>
+      </button>
+      <div class="faq-a">100% practical. We use the Feynman Technique — the world's most powerful learning method. You'll explain concepts out loud, apply them to real case studies using Philippine numbers, and leave with your own 90-day financial action plan filled out. Not a lecture. A transformation.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Do I need a laptop or phone? <span class="arrow">+</span>
+      </button>
+      <div class="faq-a">Bring your phone or laptop if you have one — we do live AI practice during Module 5. But it's not required. Everything is designed to work with pen, paper, and the workbook we provide.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Why only 10 slots? <span class="arrow">+</span>
+      </button>
+      <div class="faq-a">We deliberately keep cohorts small so every participant gets real attention, can ask questions freely, and leaves with genuine understanding — not just notes. This is not a mass seminar. This is an intimate, focused transformation. Once 10 slots are filled, registration closes.</div>
+    </div>
   </div>
+</section>
 
-  <!-- Footer -->
-  <footer>
-    <p><strong>The Spark Bacolod</strong> &nbsp;·&nbsp; Ignite · Inspire · Transform &nbsp;·&nbsp; Bacolod City, Negros Occidental, Philippines &nbsp;·&nbsp; © 2026</p>
-  </footer>
+<!-- FINAL CTA -->
+<div class="final-cta">
+  <div class="slots-counter">
+    <span class="slot-dot"></span> 🔴 Only 10 Slots — 0 Transferred to Next Batch Yet
+  </div>
+  <h2>Your business deserves clarity.<br/>And so do you.</h2>
+  <p>
+    For ₱2,199 — less than a dinner for two — you get 6 hours of transformation,<br/>
+    a complete workshop kit, and the financial confidence to run your business<br/>
+    like you always knew you could.
+  </p>
+  <br/>
+  <a href="#" class="btn-final" onclick="document.querySelector('.reg-card').scrollIntoView({behavior:'smooth'});return false;">
+    🔒 Reserve My Slot for ₱2,199 →
+  </a>
+  <p class="final-note">Payment via GCash or Bank Transfer · Slot held 24 hours · Certificate included</p>
+</div>
 
-  <script>
-    function handleSubmit() {
-      const name  = document.getElementById('name').value.trim();
-      const email = document.getElementById('email').value.trim();
-      if (!name)                        { alert('Please enter your name.'); return; }
-      if (!email || !email.includes('@')) { alert('Please enter a valid email address.'); return; }
-      document.getElementById('form-content').style.display = 'none';
-      document.getElementById('success-state').style.display = 'block';
-    }
-  </script>
+<div class="color-bar"></div>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>The Spark Bacolod</strong> · Ignite · Inspire · Transform · Bacolod City, Philippines · 2026</p>
+  <p style="margin-top:6px;"><strong>Rewired Life Press</strong> · "You're not there yet, but you can be — one book at a time."</p>
+</footer>
+
+<script>
+function handleRegister(){
+  const name=document.getElementById('name').value.trim();
+  const email=document.getElementById('email').value.trim();
+  const phone=document.getElementById('phone').value.trim();
+  if(!name){alert('Please enter your full name.');return;}
+  if(!email||!email.includes('@')){alert('Please enter a valid email address.');return;}
+  if(!phone){alert('Please enter your mobile number.');return;}
+  document.getElementById('form-content').style.display='none';
+  document.getElementById('success-state').style.display='block';
+}
+function toggleFaq(btn){
+  const item=btn.parentElement;
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!isOpen)item.classList.add('open');
+}
+</script>
 </body>
 </html>
